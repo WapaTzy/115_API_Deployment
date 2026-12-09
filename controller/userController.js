@@ -6,14 +6,13 @@ const User = db.User;
 
 async function register(req, res) {
     try {
-        const { email, password } = req.body;
+     const { username, email, password } = req.body;
 
-        if (!email || !password) {
-            return res.status(400).json({ 
-                message: "Email dan password wajib diisi." 
-            });
-        }
-
+if (!username || !email || !password) {
+    return res.status(400).json({
+        message: "Username, email dan password wajib diisi."
+    });
+}
         const existingUser = await User.findOne({ 
             where: { email } 
         });
@@ -26,19 +25,20 @@ async function register(req, res) {
 
         const hashedPassword = await bcrypt.hash(password, 10);
 
-        const user = await User.create({
-            email,
-            password: hashedPassword
-        });
+       const user = await User.create({
+    username,
+    email,
+    password: hashedPassword
+});
 
-        res.status(201).json({
-            message: "Registrasi berhasil.",
-            data: {
-                id: user.id,
-                email: user.email
-            }
-        });
-
+   res.status(201).json({
+    message: "Registrasi berhasil.",
+    data: {
+        id: user.id,
+        username: user.username,
+        email: user.email
+    }
+});
     }catch (error) {
         return res.status(500).json({
             message: error.message
