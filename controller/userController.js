@@ -73,18 +73,16 @@ async function login(req, res) {
                 message: "Email atau password salah." 
             });
         }
-
-        const token = jwt.sign(
-            { 
-                id: user.id, 
-                email: user.email 
-            },
-            process.env.JWT_SECRET,
-            { 
-                expiresIn: process.env.JWT_EXPIRES || "1d"
-            }
-        );
-
+const token = jwt.sign(
+    {
+        id: user.id,
+        email: user.email
+    },
+    process.env.JWT_SECRET,
+    {
+        expiresIn: 86400
+    }
+);
         return res.status(200).json({
             message: "Login berhasil.",
             token
