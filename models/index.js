@@ -48,7 +48,8 @@ fs
             file.indexOf('.') !== 0 &&
             file !== basename &&
             file.slice(-3) === '.js' &&
-            file.indexOf('.test.js') === -1
+            file.indexOf('.test.js') === -1 &&
+            fs.statSync(path.join(__dirname, file)).size > 0
         );
     })
     .forEach(file => {
